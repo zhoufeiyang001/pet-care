@@ -1,0 +1,623 @@
+:root {
+  --ink: #263238;
+  --muted: #68737a;
+  --line: #dfe6e4;
+  --paper: #fffdfa;
+  --panel: #f5f9f7;
+  --mint: #7cc6a4;
+  --mint-dark: #2f8d6f;
+  --coral: #f28672;
+  --gold: #f6bd60;
+  --sky: #78aeca;
+  --shadow: 0 18px 50px rgba(38, 50, 56, .16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  letter-spacing: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px clamp(18px, 5vw, 72px);
+  background: rgba(255, 253, 250, .88);
+  border-bottom: 1px solid rgba(223, 230, 228, .82);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--mint);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(124, 198, 164, .36);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 28px);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.header-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.hero {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(320px, .86fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 70px);
+  padding: clamp(34px, 6vw, 76px) clamp(18px, 5vw, 72px) 42px;
+  background:
+    linear-gradient(90deg, rgba(255, 253, 250, .96) 0%, rgba(255, 253, 250, .84) 45%, rgba(255, 253, 250, .16) 100%),
+    url("https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1700&q=82") center right / cover;
+}
+
+.eyebrow {
+  width: fit-content;
+  margin: 0 0 16px;
+  padding: 7px 11px;
+  border: 1px solid rgba(47, 141, 111, .25);
+  border-radius: 999px;
+  background: rgba(124, 198, 164, .15);
+  color: var(--mint-dark);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+h1 {
+  max-width: 780px;
+  margin: 0;
+  font-size: clamp(42px, 6.4vw, 82px);
+  line-height: .98;
+  letter-spacing: 0;
+}
+
+.hero-copy {
+  max-width: 620px;
+  margin: 22px 0 30px;
+  color: var(--muted);
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.72;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--coral);
+  color: #fff;
+  box-shadow: 0 14px 28px rgba(242, 134, 114, .3);
+}
+
+.btn-secondary {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .76);
+  color: var(--ink);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 650px;
+  margin-top: 40px;
+}
+
+.stat {
+  border-left: 3px solid var(--mint);
+  padding-left: 14px;
+}
+
+.stat strong {
+  display: block;
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1;
+}
+
+.stat span {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.booking-panel {
+  width: min(100%, 440px);
+  justify-self: end;
+  padding: 22px;
+  border: 1px solid rgba(223, 230, 228, .92);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: var(--shadow);
+}
+
+.booking-panel h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.booking-panel p {
+  margin: 0 0 20px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.form-grid {
+  display: grid;
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--ink);
+  outline: 0;
+}
+
+textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 3px rgba(124, 198, 164, .18);
+}
+
+.service-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.service-tab {
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.service-tab.active {
+  border-color: var(--mint);
+  background: rgba(124, 198, 164, .15);
+  color: var(--mint-dark);
+}
+
+.wechat-result {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.wechat-result-head {
+  display: grid;
+  gap: 4px;
+}
+
+.wechat-result-head strong {
+  font-size: 16px;
+}
+
+.wechat-result-head span {
+  color: var(--mint-dark);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.wechat-card {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(245, 249, 247, .9);
+}
+
+.wechat-qr {
+  width: 86px;
+  height: 86px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #fff;
+}
+
+.wechat-qr.placeholder {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  border: 1px dashed rgba(47, 141, 111, .38);
+  color: var(--mint-dark);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.wechat-card small {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.wechat-id {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 800;
+  text-align: left;
+  padding: 0 12px;
+}
+
+.booking-message {
+  min-height: 150px;
+  line-height: 1.55;
+}
+
+.wechat-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.section {
+  padding: clamp(48px, 7vw, 82px) clamp(18px, 5vw, 72px);
+}
+
+.section.alt {
+  background: var(--panel);
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 26px;
+  margin-bottom: 28px;
+}
+
+.section-head h2 {
+  max-width: 640px;
+  margin: 0;
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.08;
+}
+
+.section-head p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.68;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-weight: 800;
+}
+
+.price span {
+  color: var(--coral);
+  font-size: 22px;
+}
+
+.process {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  min-height: 180px;
+  padding: 22px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.step::before {
+  counter-increment: step;
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 22px;
+  border-radius: 8px;
+  background: var(--gold);
+  color: #3e2b0b;
+  font-weight: 900;
+}
+
+.step:nth-child(2)::before {
+  background: var(--sky);
+  color: #fff;
+}
+
+.step:nth-child(3)::before {
+  background: var(--mint);
+  color: #fff;
+}
+
+.step:nth-child(4)::before {
+  background: var(--coral);
+  color: #fff;
+}
+
+.step h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.step p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.62;
+}
+
+.reviews {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: clamp(24px, 5vw, 58px);
+  align-items: center;
+}
+
+.review-photo {
+  min-height: 440px;
+  border-radius: 8px;
+  background: url("/assets/review-corgi-ragdoll.png") center / cover;
+  box-shadow: var(--shadow);
+}
+
+.quote-list {
+  display: grid;
+  gap: 14px;
+}
+
+.quote {
+  padding: 20px;
+  border-left: 4px solid var(--mint);
+  background: #fff;
+  border-radius: 0 8px 8px 0;
+}
+
+.quote p {
+  margin: 0 0 12px;
+  line-height: 1.7;
+}
+
+.quote strong {
+  color: var(--mint-dark);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 26px clamp(18px, 5vw, 72px);
+  background: var(--ink);
+  color: rgba(255, 255, 255, .78);
+}
+
+.footer strong {
+  color: #fff;
+}
+
+@media (max-width: 940px) {
+  .nav {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    background:
+      linear-gradient(180deg, rgba(255, 253, 250, .94) 0%, rgba(255, 253, 250, .72) 58%, rgba(255, 253, 250, .96) 100%),
+      url("https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1200&q=82") center / cover;
+  }
+
+  .booking-panel {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .cards,
+  .process,
+  .reviews {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .review-photo {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding: 12px 16px;
+  }
+
+  .header-call {
+    display: none;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 46px;
+  }
+
+  .hero-stats,
+  .cards,
+  .process,
+  .reviews {
+    grid-template-columns: 1fr;
+  }
+
+  .section-head {
+    display: grid;
+  }
+
+  .service-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .wechat-actions,
+  .wechat-card {
+    grid-template-columns: 1fr;
+  }
+}
